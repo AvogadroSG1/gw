@@ -38,9 +38,9 @@ var docImportCmd = &cobra.Command{
 
 		params := mcp.NewParams(mcpClient.Email()).
 			Set("content", string(data)).
-			Set("title", filepath.Base(filePath)).
+			Set("file_name", filepath.Base(filePath)).
 			SetIfNotEmpty("folder_id", folder).
-			SetIfNotEmpty("format", format)
+			SetIfNotEmpty("source_format", format)
 
 		if viper.GetBool("dry_run") {
 			printDryRun(cmd, "import_to_google_doc", params)

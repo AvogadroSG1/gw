@@ -19,11 +19,11 @@ var docCreateCmd = &cobra.Command{
 			SetIfNotEmpty("content", content)
 
 		if viper.GetBool("dry_run") {
-			printDryRun(cmd, "create_google_doc", params)
+			printDryRun(cmd, "create_doc", params)
 			return nil
 		}
 
-		result, err := mcpClient.CallTool(cmd.Context(), "create_google_doc", params)
+		result, err := mcpClient.CallTool(cmd.Context(), "create_doc", params)
 		if err != nil {
 			return err
 		}

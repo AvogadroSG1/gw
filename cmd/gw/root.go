@@ -25,6 +25,12 @@ var rootCmd = &cobra.Command{
 		// Bind environment variables.
 		bindEnv()
 
+		// Skip client initialization for commands that don't need it.
+		switch cmd.Name() {
+		case "version", "help", "completion":
+			return nil
+		}
+
 		// Validate required email.
 		email := viper.GetString("email")
 		if email == "" {
@@ -40,9 +46,6 @@ var rootCmd = &cobra.Command{
 
 		// Resolve MCP URL.
 		mcpURL := viper.GetString("mcp_url")
-		if mcpURL == "" {
-			return fmt.Errorf("MCP URL is required: set --mcp-url, GW_MCP_URL, or WORKSPACE_MCP_URL")
-		}
 
 		// Create client (stored at package level for subcommands).
 		mcpClient = mcp.NewClient(mcpURL, email, mcp.WithTimeout(timeout))
@@ -52,6 +55,10 @@ var rootCmd = &cobra.Command{
 }
 
 func init() {
+	// Defaults for viper keys (applied before env/flag binding).
+	viper.SetDefault("mcp_url", "http://localhost:8042/mcp")
+	viper.SetDefault("timeout", "30s")
+
 	// Global persistent flags.
 	rootCmd.PersistentFlags().StringVar(&outputFormat, "output", "text", "output format: text or json")
 	rootCmd.PersistentFlags().Bool("quiet", false, "suppress non-essential output")

@@ -81,73 +81,30 @@ func init() {
 	rootCmd.AddCommand(doctorCmd)
 }
 
-// knownToolNames returns the hardcoded list of expected MCP tool names.
-// Update this list when the server adds or removes tools.
+// knownToolNames returns the MCP tool names that gw commands depend on.
+// Doctor uses this to detect drift between the CLI and the server.
 func knownToolNames() []string {
 	return []string{
-		// Gmail
-		"send_email",
-		"search_email",
-		"get_email_by_id",
-		"reply_to_email",
-		"modify_email_labels",
-		"get_email_labels",
-		"batch_get_emails",
-		"batch_modify_emails",
-		// Calendar
-		"get_calendar_events",
-		"create_calendar_event",
-		"update_calendar_event",
-		"delete_calendar_event",
-		"find_free_time",
-		// Drive
-		"search_drive_files",
-		"get_drive_file_content",
-		"create_drive_file",
-		"update_drive_file",
-		"list_drive_items",
-		"create_drive_folder",
-		"get_drive_file_download_url",
-		"get_drive_shareable_link",
-		"manage_drive_access",
-		"copy_drive_file",
-		// Docs
-		"create_google_doc",
-		"get_doc_content",
+		// Doc commands
+		"create_doc",
+		"import_to_google_doc",
 		"get_doc_as_markdown",
+		"export_doc_to_pdf",
+		"get_doc_content",
 		"modify_doc_text",
 		"search_docs",
 		"list_docs_in_folder",
-		"export_doc_to_pdf",
-		"import_to_google_doc",
 		"list_document_comments",
-		// Sheets
-		"create_spreadsheet",
-		"get_spreadsheet_data",
-		"update_spreadsheet",
-		"batch_update_spreadsheet",
-		// Slides
-		"create_presentation",
-		"get_presentation",
-		"add_slide",
-		"update_slide",
-		// Chat
-		"list_chat_spaces",
-		"send_chat_message",
-		"get_chat_messages",
-		// Forms
-		"create_form",
-		"get_form",
-		"update_form",
-		"get_form_responses",
-		// Tasks
-		"list_task_lists",
-		"list_tasks",
-		"create_task",
-		"update_task",
-		// Contacts
-		"search_contacts",
-		// Apps Script
-		"run_apps_script",
+		// Drive commands
+		"create_drive_file",
+		"list_drive_items",
+		"search_drive_files",
+		"get_drive_file_content",
+		"get_drive_file_download_url",
+		"get_drive_shareable_link",
+		"manage_drive_access",
+		"create_drive_folder",
+		"copy_drive_file",
+		"update_drive_file",
 	}
 }

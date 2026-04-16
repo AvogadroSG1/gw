@@ -157,7 +157,7 @@ func (c *Client) postRaw(ctx context.Context, method string, params any, session
 		return nil, "", fmt.Errorf("%w: marshal request: %s", ErrConnection, err)
 	}
 
-	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, c.baseURL+"/mcp", bytes.NewReader(body))
+	httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, c.baseURL, bytes.NewReader(body))
 	if err != nil {
 		return nil, "", fmt.Errorf("%w: build request: %s", ErrConnection, err)
 	}
