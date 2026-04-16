@@ -45,7 +45,7 @@ var rootCmd = &cobra.Command{
 		}
 
 		// Create client (stored at package level for subcommands).
-		mcpClient = mcp.NewClient(mcpURL, timeout)
+		mcpClient = mcp.NewClient(mcpURL, email, mcp.WithTimeout(timeout))
 
 		return nil
 	},
